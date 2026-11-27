@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>全国主要卢氏家族家训与名人汇总</title><style>
+:root{
+  --ink:#52525B; --ink-deep:#27272A; --ink-strong:#3F3F46;
+  --muted:#A1A1AA; --muted-2:#71717A;
+  --line:#E4E4E7; --tag-bg:#F4F4F5; --soft:#FAFAFA;
+  --paper:#FFFFFF; --orange:#F97316;
+  --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+img{max-width:100%;height:auto}
+html{scroll-behavior:smooth}
+body{background:var(--tag-bg);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.8;letter-spacing:.3px;-webkit-font-smoothing:antialiased}
+.paper{max-width:677px;margin:0 auto;background:var(--paper);min-height:100vh;overflow:hidden}
+.inner{padding:0 10px}
+
+/* 头图 */
+.hero-img{width:100%;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-img img{display:block;width:100%;height:auto;}
+
+/* 文章主标题 */
+.article-title{padding:48px 10px 6px;text-align:center}
+.article-title .eyebrow{font-size:11px;color:var(--muted);letter-spacing:3px;margin:0 0 18px}
+.article-title h1{font-size:30px;font-weight:900;color:var(--ink-deep);letter-spacing:1px;line-height:1.45;margin:0}
+.article-title .orig{font-size:12px;color:var(--muted-2);margin-top:14px;letter-spacing:.5px}
+
+/* 引言卡（组件2：纯白+上下细线+大字金句）*/
+.quote-card{margin:10px 10px 36px;padding:34px 24px 26px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.quote-card .k{font-size:11px;color:var(--muted);letter-spacing:3px;margin:0 0 20px}
+.quote-card .big{font-size:20px;font-weight:800;color:var(--ink-deep);line-height:1.7;letter-spacing:.5px}
+.quote-card .u{border-bottom:2px solid var(--ink);font-weight:600}
+.quote-card .o{border-bottom:2px solid var(--orange);font-weight:700}
+.quote-card .by{text-align:right;font-size:12px;color:var(--muted);margin-top:18px;letter-spacing:1px}
+
+/* 凡例（8b 极浅灰引用块）*/
+.refblock{background:var(--soft);border:1px solid var(--line);padding:20px 22px;margin:0 10px 30px}
+.refblock .k{font-size:11px;color:var(--muted);letter-spacing:2px;font-weight:500;margin:0 0 10px}
+.refblock p{font-size:14px;color:var(--ink-strong);line-height:1.8;text-align:justify}
+.refblock p+p{margin-top:8px}
+.refblock strong{color:var(--ink-deep)}
+
+/* 吸顶导航 */
+nav.toc{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{display:flex;gap:0;list-style:none;overflow-x:auto;scrollbar-width:none;padding:0 10px}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;padding:12px 12px;color:var(--muted-2);
+  text-decoration:none;font-size:12px;transition:.2s}
+nav.toc a:hover,nav.toc a.active{color:var(--ink-deep);font-weight:700}
+nav.toc a.active{box-shadow:inset 0 -2px 0 var(--ink)}
+
+/* 章节标题（组件5：超大水印编号 + 英文标签 + 深炭标题 + 细线）*/
+.chapter{margin-top:56px;padding:0 10px;scroll-margin-top:52px}
+.chapter.first{margin-top:16px}
+.chapter-head{position:relative;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.chapter-head .wm{font-size:48px;font-weight:900;color:var(--line);margin:0;line-height:1;letter-spacing:-2px}
+.chapter-head .meta{margin-top:-6px}
+.chapter-head .en{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase}
+.chapter-head h2{font-size:20px;font-weight:800;color:var(--ink-deep);margin:0;letter-spacing:.5px;line-height:1.4}
+
+/* 插图（组件14 极简线框，浅色线稿）*/
+.art{border:1px solid var(--line);padding:6px;margin:0 0 8px;background:#fff}
+.art svg{display:block;width:100%;height:auto;max-height:300px;margin:0 auto}
+.art-cap{font-size:12px;color:var(--muted);text-align:center;margin:0 0 26px;letter-spacing:.5px}
+
+/* 核心金句（组件8a 石墨竖条）*/
+.lead-quote{border-left:3px solid var(--ink);padding:14px 0 14px 20px;margin:0 10px 28px}
+.lead-quote p{font-size:16px;font-weight:700;color:var(--ink-deep);margin:0;line-height:1.7;letter-spacing:.5px}
+
+/* 正文全文渲染 */
+.body{margin:0 10px}
+.body p{font-size:15px;line-height:1.8;text-align:justify;color:var(--ink);margin-bottom:22px}
+.body strong{color:var(--ink-deep);font-weight:700}
+.body h3{font-size:15px;font-weight:800;color:var(--ink-deep);margin:28px 0 14px;
+  padding-left:12px;border-left:3px solid var(--ink);line-height:1.4}
+.body ul,.body ol{padding-left:20px;margin:10px 0 22px}
+.body li{font-size:15px;color:var(--ink);line-height:1.8;margin-bottom:8px;text-align:justify}
+.body li::marker{color:var(--muted-2)}
+/* 正文段内加粗 -> 石墨下划线（组件7d）*/
+.body p>strong{border-bottom:2px solid var(--ink);font-weight:600}
+/* 引用块 -> 8a 石墨竖条金句 */
+.body blockquote{border-left:3px solid var(--ink);padding:12px 0 12px 20px;margin:0 0 26px}
+.body blockquote p{font-size:16px;font-weight:700;color:var(--ink-deep);margin:0}
+.body blockquote strong{border-bottom:none;font-weight:700}
+/* 表格（组件12：深炭表头白字，偶数行浅灰）*/
+.body table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 26px}
+.body th{background:var(--ink-deep);color:#fff;font-weight:700;padding:9px 12px;text-align:left}
+.body td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top}
+.body tbody tr:nth-child(even) td{background:var(--soft)}
+.body a{color:var(--ink);word-break:break-all;border-bottom:1px solid var(--muted)}
+
+/* 结语 / END / 注记 */
+.chapter.end .chapter-head h2{font-size:20px}
+.end-line{padding:0 10px;margin-top:56px}
+.end-line .row{display:flex;align-items:center;justify-content:center;margin:0 0 34px}
+.end-line .ln{height:1px;width:48px;background:var(--line)}
+.end-line .tx{font-size:10px;color:var(--muted);letter-spacing:4px;font-weight:500}
+.note{padding:0 10px 24px}
+.note .bd{border-top:1px solid var(--line);padding-top:24px}
+.note p{font-size:13px;color:var(--muted-2);text-align:center;line-height:1.9}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* ============ 响应式：平板 ============ */
+@media(max-width:720px){
+  .paper{max-width:100%}
+  .article-title{padding:36px 18px 6px}
+  .article-title h1{font-size:26px}
+  .quote-card{margin:10px 18px 32px;padding:28px 18px 22px}
+  .quote-card .big{font-size:18px}
+  .refblock{margin:0 18px 26px}
+  .chapter{padding:0 18px;margin-top:44px}
+  .chapter-head .wm{font-size:44px}
+  .lead-quote{margin:0 18px 26px}
+  .body{margin:0 18px}
+  .end-line,.note{padding-left:18px;padding-right:18px}
+}
+
+/* ============ 响应式：手机 ============ */
+@media(max-width:520px){
+  body{font-size:15px;letter-spacing:0}
+  .inner{padding:0 16px}
+  .article-title{padding:30px 16px 4px}
+  .article-title .eyebrow{font-size:10px;letter-spacing:2px;margin-bottom:14px}
+  .article-title h1{font-size:23px;letter-spacing:0;line-height:1.5}
+  .quote-card{margin:10px 16px 28px;padding:24px 16px 20px}
+  .quote-card .k{letter-spacing:2px}
+  .quote-card .big{font-size:17px;line-height:1.75}
+  .quote-card .by{font-size:11px}
+  .refblock{margin:0 16px 24px;padding:16px}
+  .refblock p{font-size:14px;line-height:1.85}
+  nav.toc a{padding:11px 10px;font-size:12px}
+  .chapter{padding:0 16px;margin-top:38px}
+  .chapter.first{margin-top:12px}
+  .chapter-head{padding-bottom:14px;margin-bottom:20px}
+  .chapter-head .wm{font-size:36px}
+  .chapter-head h2{font-size:18px;line-height:1.5}
+  .chapter-head .en{font-size:9px;letter-spacing:2px}
+  .art{padding:4px}
+  .art svg{max-height:200px}
+  .art-cap{font-size:11px;margin-bottom:20px}
+  .lead-quote{margin:0 16px 22px;padding:12px 0 12px 14px}
+  .lead-quote p{font-size:15px;line-height:1.7}
+  .body{margin:0 16px}
+  .body p,.body li{font-size:15px;line-height:1.85;margin-bottom:18px}
+  .body h3{font-size:15px;margin:24px 0 12px}
+  .body table{font-size:13px}
+  .end-line,.note{padding-left:16px;padding-right:16px}
+  .end-line{margin-top:40px}
+  /* 对照表 -> 卡片式（每个家族一张卡，字段名 label 在左，值在右） */
+  .table-scroll{overflow:visible!important}
+  .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table td{display:block;width:100%!important}
+  .cmp-table thead{display:none}
+  .cmp-table{border:0;margin:14px 0 8px}
+  .cmp-table tbody tr{border:1px solid var(--line);border-radius:0;padding:8px 12px;margin-bottom:12px;background:#fff}
+  .cmp-table tbody tr:nth-child(even) td,.cmp-table tbody tr td{background:transparent!important}
+  .cmp-table td{border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;display:flex;gap:10px}
+  .cmp-table td:last-child{border-bottom:0}
+  .cmp-table td::before{content:attr(data-label);flex:0 0 64px;color:var(--muted-2);font-size:12px;font-weight:700;line-height:1.6}
+  .cmp-table td{font-size:14px;line-height:1.6;color:var(--ink)}
+}
+
+/* ============ 响应式：超窄屏 ============ */
+@media(max-width:360px){
+  .article-title h1{font-size:21px}
+  .quote-card .big{font-size:16px}
+  .chapter-head h2{font-size:17px}
+  .cmp-table td::before{flex-basis:56px;font-size:11px}
+}
+</style></head><body><div class="paper"><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f3f46"/><stop offset=".5" stop-color="#71717a"/><stop offset="1" stop-color="#a1a1aa"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="rgba(82,82,91,.12)"/><stop offset="1" stop-color="rgba(82,82,91,0)"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="rgba(82,82,91,.07)"/><stop offset="1" stop-color="rgba(82,82,91,0)"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .gl{fill:none;stroke:url(#gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+      .gl-th{fill:none;stroke:url(#gold);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+      .fillgold{fill:url(#ink)}
+      .dot{fill:#71717a}
+      .seal-r{fill:none;stroke:#a1a1aa;stroke-width:1.4}
+      .seal-t{fill:#71717a;font-size:14px;font-family:serif;text-anchor:middle}
+    </style>
+  </defs>
+</svg><div class="hero-img"><img src="header.png" alt="儒学立身 忠孝为本" width="1819" height="1024"></div>
+<header>
+<div class="article-title">
+<p class="eyebrow">LÜ CLAN · FAMILY INSTRUCTIONS</p>
+<h1>全国主要卢氏家族家训与名人汇总</h1>
+</div>
+<div class="quote-card">
+  <p class="k">OPENING · 全文实录</p>
+  <p class="big">耕读传家<span class="u">、孝悌睦族</span>、勤俭戒奢<span class="u">、慎交远恶</span>、修德不图功利。</p>
+  <p class="by">—— 贯穿各支的共同主线</p>
+</div>
+<div class="refblock">
+  <p class="k">凡例 · 说明</p><blockquote>
+<p>说明：本汇总区分三类信息——<strong>成文家训原文</strong>（有谱牒或政府/纪检平台公开文本）、<strong>家训条目名目</strong>（仅存条目名，未公开全文）、<strong>家风要义概括</strong>（传世理念，无单一短篇成文）。人物介绍均依据地方志、纪检监察、新闻公开报道；公开渠道未见足本或可靠记载者，明确标注，不补造。
+译文约定：家训中的文言原文后，以【】附白话译文；已是现代白话的内容不再翻译。</p>
+</blockquote>
+</div>
+</header><nav class="toc"><ul><li><a href="#c1">南京膺福街卢</a></li><li><a href="#c2">范阳卢氏</a></li><li><a href="#c3">浙江东阳雅溪</a></li><li><a href="#c4">福建长泰青阳</a></li><li><a href="#c5">浙江磐安九支</a></li><li><a href="#c6">福建仙游卢氏</a></li><li><a href="#c7">广西玉林卢氏</a></li><li><a href="#cmp">各家对照</a></li><li><a href="#src">资料来源</a></li></ul></nav>
+<section class="chapter reveal first" id="c1">
+  <div class="chapter-head">
+    <p class="wm">01</p>
+    <div class="meta"><p class="en">NANJING YINGFU</p><h2>一、南京膺（yīng）福街卢氏（金陵润州开沙卢氏）</h2></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 400 300" aria-label="书卷与青竹描金插图">
+        <circle cx="200" cy="140" r="96" fill="url(#halo)"/>
+        <!-- 竹 -->
+        <g class="gl">
+          <path d="M70 270c4-70 2-130 8-190M92 270c2-60 0-110 6-170"/>
+          <path d="M76 110l-16-14M77 150l18-16M74 190l-16-12M95 130l16-14M96 172l-16-12"/>
+          <path d="M60 96l14 6-8 10zM100 116l-14 8 4 12zM58 178l14 4-6 12zM112 158l-14 6 2 12z" class="fillgold" stroke="none"/>
+        </g>
+        <g class="gl-th">
+          <path d="M70 250c10-6 20-6 30 0M70 230c10-6 20-6 30 0"/>
+        </g>
+        <!-- 書卷 -->
+        <g class="gl" filter="url(#glow)">
+          <path d="M150 235h150"/>
+          <path d="M160 220v30M290 220v30"/>
+          <path d="M160 220c-14 0-18-8-18-14v-40c0-8 8-12 18-12M290 220c14 0 18-8 18-14v-40c0-8-8-12-18-12"/>
+          <path d="M160 154h130v66H160z"/>
+          <path d="M178 170h94M178 182h94M178 194h80M178 206h88" class="gl-th"/>
+        </g>
+        <path d="M225 148v-8" class="gl"/>
+        <circle cx="225" cy="136" r="5" class="dot"/>
+        <!-- 朱印 -->
+        <g transform="translate(300,90) rotate(-6)">
+          <rect x="0" y="0" width="40" height="40" class="seal-r"/>
+          <text x="20" y="17" class="seal-t">清白</text><text x="20" y="33" class="seal-t">传家</text>
+        </g>
+      </svg></div>
+  <p class="art-cap">— 书卷 · 青竹 · 清白印</p>
+  <div class="lead-quote"><p>「务以清白纯正为本，以睦宗族和乡里为先。」</p></div>
+  <div class="body"><h3>1. 家训家规</h3>
+<ul>
+<li><strong>文献</strong>：宗谱载《家规禁约十六则》，公开网络未见完整十六条足本，仅见报道节选。</li>
+<li><strong>已知条目名目（提及）</strong>：教子孙、和兄弟、敬长上、睦宗族、慎交游、安本分等。</li>
+<li><strong>现存公开摘句</strong>：</li>
+<li>总纲：务以清白纯正为本，以睦宗族和乡里为先。【译文：务必把清白、纯正作为做人的根本，把和睦宗族、融洽乡里放在首位。】</li>
+<li>教子孙（片段）：凡吾宗子孙，上者，教之务读诗书。使之处则为师儒，出则为卿相。次之，资质愚蠢。亦须学礼义，识廉耻，务稼穑（sè），守勤俭，庶（shù）不至坠我门户！【译文：凡是本族子孙，资质上等的，要教他研读诗书，使他在家能做教书先生，出仕能做卿相大官；资质较差、愚笨的，也必须学习礼义、懂得廉耻，从事耕作，恪守勤俭，才不至于败坏我们家族的门风。】</li>
+<li>择配（片段）：为子择妇，为女择夫，其道有三：一择其祖宗积德之厚。厚则馀（yú）庆所及，子女之福必隆；一择其父母教训之严。严则规矩有常，子女之德必盛；一择其门户之清白。清白则贞洁性成，子女之行必端。【译文：为儿子选媳妇、为女儿选丈夫，标准有三条：一看对方祖先积德是否深厚，积德深厚则福泽延及后代，子女的福气必然丰厚；二看对方父母管教是否严格，家教严格则规矩有常，子女的德行必然端正；三看对方家世是否清白，家世清白则子女自然养成贞洁品性，行为必然端方。】</li>
+<li>警诫：谚云：成立之难如登天；覆坠之易如燎（liáo）毛。此言当为猛省！【译文：谚语说：成家立业、把子弟培养成材，难如登天；家业败落，却像烧着一根汗毛那样容易。这句话应当让人猛然警醒！】</li>
+<li>兄弟和睦（片段）：易得者田地，难得者兄弟。岂可以易得换我难得乎？……此不可不省悟也！【译文：田地容易得到，兄弟却难得；怎么能用容易得到的东西，去换我难得的骨肉兄弟呢？……这一点不能不醒悟！】</li>
+<li>睦宗族（片段）：今之子孙，皆先人之裔胄（zhòu）。譬树之千枝万叶，同归一根。苟一枝受伤，众枝凋谢。【译文：如今的子孙，都是先人的后代；好比一棵树的千枝万叶，都出自同一个根。如果一根枝条受伤，其他枝条也会跟着凋落。】</li>
+<li><strong>获取足本途径</strong>：原始宗谱、家族续修稿，可查南京市档案馆、南京图书馆古籍部或联系家族后人。</li>
+</ul>
+<h3>2. 代表人物</h3>
+<ul>
+<li><strong>卢崟（yín，1834—1893）</strong>：卢树玉之孙，同治十年（1871）辛未二甲进士，翰林院编修、庶吉士，光绪五年（1879）任云南学政（正三品），后受曾国荃（quán）之聘主讲南京尊经书院，为家族文脉奠基人。著有《石寿山房诗集》。</li>
+<li><strong>卢前（1905—1951）</strong>：字冀（jì）野，卢崟曾孙，诗人、词曲家、学者、教授，人称“江南才子”。曲学大师吴梅弟子，先后任教金陵大学、暨南大学、中央大学、光华大学等；抗战时期作《中兴鼓吹》等救亡词曲，与郭沫若、张恨水、任中敏、唐圭璋等交游。</li>
+<li><strong>卢绳（1918—1977）</strong>：字星野，卢前四弟，建筑史学家、建筑教育家，中国营造学社成员，协助梁思成编撰《中国建筑史》，主持多处古建筑测绘，天津大学建筑系（土木建筑工程系）创建者之一。</li>
+<li><strong>卢震京（1906—1969）</strong>：卢前堂弟，图书馆学家，曾任南京大学教授，编著《图书学大辞典》，被公认为中国早期图书馆专业工具书。</li>
+</ul>
+<h3>3. 家族背景</h3>
+<p>清乾隆年间，镇江（润州丹徒）卢树德、卢树玉兄弟迁居南京从商，经八代经营成为城南名门，聚居中华门东侧膺福街（旧名英府街）。</p>
+<hr /></div>
+</section>
+<section class="chapter reveal " id="c2">
+  <div class="chapter-head">
+    <p class="wm">02</p>
+    <div class="meta"><p class="en">FANYANG CLAN</p><h2>二、范阳卢氏（卢氏总郡望）</h2></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 400 300" aria-label="山岳松柏与古阙描金插图">
+        <circle cx="300" cy="78" r="52" fill="url(#halo)"/>
+        <circle cx="300" cy="78" r="20" class="gl-th"/>
+        <!-- 山 -->
+        <path d="M20 240L108 96l60 92 52-70 72 122" class="gl" filter="url(#glow)"/>
+        <path d="M20 240h360" class="gl-th"/>
+        <path d="M108 96l-26 42 18-6 14 20M220 118l-20 34 16-4 14 18" class="gl-th"/>
+        <path d="M60 240l40-52 30 52M250 240l40-46 40 46" class="fillgold" stroke="none"/>
+        <!-- 古闕 -->
+        <g class="gl">
+          <path d="M170 240v-58h68v58M162 182h84M166 174h76l-8-12h-60z"/>
+          <path d="M182 240v-40h44v40M204 200v40"/>
+        </g>
+        <!-- 松 -->
+        <g class="gl">
+          <path d="M336 240c-4-40-2-70-10-96M326 168c-16-8-26-6-34 4M328 150c14-10 24-8 30 4"/>
+        </g>
+        <g class="gl-th">
+          <path d="M292 172l16-4 16 6-16 4zM324 154l-14-6 16-4 14 6zM320 138l14-8 8 10-16 6z"/>
+        </g>
+        <!-- 祥雲 -->
+        <path d="M40 70c14-14 30-6 28 8 16-10 30 4 20 16H36c-10-8-4-20 4-24z" class="gl-th"/>
+      </svg></div>
+  <p class="art-cap">— 山岳 · 古阙 · 苍松</p>
+  <div class="lead-quote"><p>「以儒学立身，忠孝为本；清白传家，不贪财势；宽仁睦族，体恤贫弱；子弟勤学，守礼知耻。」</p></div>
+  <div class="body"><h3>1. 家风</h3>
+<ul>
+<li><strong>性质</strong>：中古顶级门阀，五姓七望之一，祖源东汉大儒卢植；无单一短篇成文家训，家风世代口传与谱载。</li>
+<li><strong>家风要义</strong>：以儒学立身，忠孝为本；清白传家，不贪财势；宽仁睦族，体恤贫弱；子弟勤学，守礼知耻。</li>
+</ul>
+<h3>2. 代表人物</h3>
+<ul>
+<li><strong>卢植</strong>：东汉大儒、名将，刘备、公孙瓒之师，被后世视为范阳卢氏始祖。</li>
+<li><strong>卢照邻</strong>：初唐四杰之一，诗人，代表作《长安古意》。</li>
+<li><strong>卢思道</strong>：北朝至隋著名文学家。</li>
+<li><strong>卢承庆</strong>：唐代宰相，以清廉持重著称。</li>
+<li><strong>卢怀慎</strong>：唐玄宗朝宰相，清廉自持，与姚崇并称。</li>
+</ul>
+<blockquote>
+<p>说明：范阳为郡望统称，后世浙、闽、赣各支卢氏多自称“范阳堂”后裔；上述人物为郡望脉络中的代表，非某一聚居支派。</p>
+</blockquote>
+<hr /></div>
+</section>
+<section class="chapter reveal " id="c3">
+  <div class="chapter-head">
+    <p class="wm">03</p>
+    <div class="meta"><p class="en">DONGYANG YAXI</p><h2>三、浙江东阳雅溪卢氏（卢宅）</h2></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 400 300" aria-label="门第与石牌坊描金插图">
+        <circle cx="200" cy="120" r="92" fill="url(#halo)"/>
+        <!-- 黛瓦馬頭牆 -->
+        <g class="gl">
+          <path d="M50 250V150l30-24 30 24v100M110 250V120l40-30 40 30v130M180 250V150l30-24 30 24v100M240 250V132l34-26 34 26v118"/>
+          <path d="M50 150h60M110 120h80M180 150h60M240 132h68"/>
+          <path d="M50 250h258" class="gl-th"/>
+          <path d="M130 250v-46h40v46M255 250v-42h34v42"/>
+          <path d="M138 214h24M262 218h18" class="gl-th"/>
+        </g>
+        <!-- 石牌坊 -->
+        <g class="gl" filter="url(#glow)">
+          <path d="M150 250V170h110v80M144 170h122l-10-14H154z"/>
+          <path d="M170 250v-56h70v56M205 194v56"/>
+          <path d="M160 156h90" class="gl-th"/>
+        </g>
+        <g class="seal-r" transform="translate(186,182) scale(.55)"><rect width="40" height="26"/></g>
+        <text x="205" y="200" text-anchor="middle" font-size="9" fill="#aeb3b9">诗礼</text>
+        <!-- 月 -->
+        <circle cx="335" cy="62" r="18" class="gl-th"/>
+      </svg></div>
+  <p class="art-cap">— 马头墙 · 石牌坊 · 诗礼第</p>
+  <div class="lead-quote"><p>「衣冠奕叶范阳第，诗礼千秋涿郡宗。」</p></div>
+  <div class="body"><h3>1. 家训家规</h3>
+<ul>
+<li><strong>文献</strong>：二十世孙卢懋棨（mào qǐ）《兰露斋家训》十二条，附《社约》五条；另有二十二世孙卢士儁（jùn）《日省（xǐng）要编》（修身、为学、居家、涉世、用行五部分）。</li>
+<li><strong>《兰露斋家训》十二条（条目名目，公开未见逐条古文全文）</strong>：</li>
+<li>顺父母【译文：孝敬父母】　2. 宜兄弟【译文：和睦兄弟】　3. 敬尊长【译文：尊敬长辈】　4. 和室家【译文：家庭和睦】　5. 养德器【译文：涵养品德与气度】　6. 端心术【译文：端正心思与品性】</li>
+<li>肃威仪【译文：举止庄重有威仪】　8. 勤本业【译文：勤勉本职生业】　9. 慎交游【译文：谨慎选择朋友】　10. 勇改过【译文：勇于改正过错】　11. 谨祭礼【译文：谨慎对待祭祀之礼】　12. 饬（chì）丧礼【译文：整顿规范丧葬之礼】</li>
+<li><strong>《社约》五条</strong>：慎操履【译文：谨慎操守品行】、体亲心【译文：体察父母心意】、戒纵酒【译文：戒除酗酒】、戒餐烟【译文：戒除吸食鸦片】、惜寸阴【译文：珍惜光阴】。</li>
+<li><strong>家风核心</strong>：诗礼传家、清廉自持、孝悌忠信、正心诚意。</li>
+<li><strong>楹联</strong>：衣冠奕叶范阳第，诗礼千秋涿（zhuō）郡宗（传为王华所题）。【译文：衣冠门第世代相承，出自范阳望族；诗礼家风流传千秋，源自涿郡宗脉。】</li>
+</ul>
+<h3>2. 代表人物</h3>
+<ul>
+<li><strong>卢华</strong>：贾光长子，明永乐年间侍读东宫，参与编修《永乐大典》，惇（dūn）睦堂祖。</li>
+<li><strong>卢睿（ruì）</strong>：贾光次子，永乐辛丑进士，官至都察院右副都御史，巡按辽东、总督三边，勋绩卓著，复荆堂祖；雅溪卢氏自其始登科甲。</li>
+<li><strong>卢格（1450—1516）</strong>：字正夫，号荷亭，成化十七年（1481）进士，与王阳明之父王华同榜；历任贵溪知县、河南道/江西道监察御史、广东巡按御史，曾冒死弹劾专权宦官，直声震朝野；辞官后建荷亭书院，著《荷亭辨论》收入《四库全书》，被誉为“理学名臣”。</li>
+<li><strong>卢仲佃（diàn）</strong>：嘉靖进士，官至广西右布政使，著《何莫轩集》。</li>
+<li><strong>卢洪春（1544—1619）</strong>：卢仲佃之子，万历五年（1577）进士，礼部祠祭司主事；冒死上疏力争嫡（dí）庶长幼之序、谏神宗遣官代祭太庙，以忠直名臣闻名，事迹载《明史》，追赠太仆寺少卿；著有《礼要》《医学须知》。</li>
+<li><strong>卢洪秋</strong>：卢仲佃第三子，抗倭名将戚继光幕僚，善骑射、熟韬略，以功升神枢八营参将，分守温处二十余县，著《解甲集》。</li>
+<li><strong>卢和</strong>：明代医药家，继承朱丹溪医学理论，著《丹溪纂（zuǎn）要》《食物本草》《儒门本草》。</li>
+<li><strong>近现代</strong>：革命烈士卢福星、卢牛；东阳中学首任校长卢授青；核子学家、北大博导卢希庭；华东理工大学（华东师大相关）学者卢冠忠等。</li>
+</ul>
+<h3>3. 人才规模</h3>
+<p>明清两代出进士 8 人、举人 29 人（解元 2 人），置身宦林及荐举恩封 200 余人；著述梓（zǐ）行两百余种。卢宅为全国重点文物保护单位。</p>
+<hr /></div>
+</section>
+<section class="chapter reveal " id="c4">
+  <div class="chapter-head">
+    <p class="wm">04</p>
+    <div class="meta"><p class="en">CHANGTAI QINGYANG</p><h2>四、福建长泰青阳卢氏</h2></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 400 300" aria-label="孤灯夜读与獬豸描金插图">
+        <circle cx="150" cy="130" r="90" fill="url(#halo)"/>
+        <!-- 窗欞 -->
+        <g class="gl-th">
+          <rect x="40" y="52" width="128" height="150"/>
+          <path d="M104 52v150M40 127h128"/>
+        </g>
+        <!-- 書案與燈 -->
+        <g class="gl">
+          <path d="M60 230h200M78 230v24M242 230v24"/>
+          <path d="M150 230v-30h60v30"/>
+          <path d="M180 200v-16"/>
+          <path d="M170 184q10-14 20 0z" class="fillgold"/>
+        </g>
+        <path d="M180 168q-6-12 0-22 6 10 0 22z" fill="#71717a" filter="url(#glow)"/>
+        <!-- 展開的書 -->
+        <g class="gl" filter="url(#glow)">
+          <path d="M92 214q24-16 48 0 24-16 48 0v14q-24-16-48 0-24-16-48 0z"/>
+          <path d="M140 214v14"/>
+        </g>
+        <!-- 獬豸（側影） -->
+        <g class="gl">
+          <path d="M300 230c-6-30 4-56 30-66 10-4 14-16 10-26 12 4 18 16 14 28 16 8 24 26 20 46l-8-2-2 20-10-2-4-18h-38l-4 20-10-2z"/>
+          <path d="M330 164l-6-10 10 4z" class="fillgold"/>
+          <circle cx="344" cy="172" r="2" class="dot"/>
+        </g>
+      </svg></div>
+  <p class="art-cap">— 孤灯 · 夜读 · 獬豸</p>
+  <div class="lead-quote"><p>「不因果报勤修德，岂为功名始读书。」</p></div>
+  <div class="body"><h3>1. 家训家风</h3>
+<ul>
+<li><strong>传世楹联（卢经自撰，忠谏府正堂悬挂）</strong>：<blockquote>
+<p>不因果报勤修德，岂为功名始读书。【译文：不要因为贪图善报才去修德行，又怎么能只是为了功名利禄才开始读书呢？】</p>
+</blockquote>
+</li>
+<li><strong>家训要义（卢经所立，公开报道转述）</strong>：</li>
+<li>从政为官重在忠诚，体恤民众之苦，立身端正；</li>
+<li>读书做学问要凝神聚气、有恒心毅力，孜孜不倦；</li>
+<li>克己修身，勤耕苦读；</li>
+<li>守正持节，不阿权贵。</li>
+</ul>
+<h3>2. 代表人物</h3>
+<ul>
+<li><strong>卢经</strong>：字乔权，号得一，明代“十三省巡按”、监察御史，不畏皇亲权贵，有“忠谏”之名，为青阳卢氏家风奠基者。</li>
+<li><strong>卢若腾</strong>：卢经侄孙，明末崇祯十三年（1640）进士，兵部主事，明末忠臣，后居金门，抗清文人，著述丰富。</li>
+<li><strong>卢沛海（字良坚）</strong>：九世孙，爱国侨领。</li>
+<li><strong>卢希达一支</strong>：近代“六子皆登科，一门父子九方帽”；新中国成立后百余人考入大专院校。</li>
+</ul>
+<h3>3. 来源</h3>
+<p>安徽纪检监察、武威法院网、《中国纪检监察》2017 年第 20 期。</p>
+<hr /></div>
+</section>
+<section class="chapter reveal " id="c5">
+  <div class="chapter-head">
+    <p class="wm">05</p>
+    <div class="meta"><p class="en">PAN'AN JIUZHI</p><h2>五、浙江磐安九支卢（玉川卢氏）</h2></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 400 300" aria-label="一树九枝描金插图">
+        <circle cx="200" cy="120" r="94" fill="url(#halo)"/>
+        <!-- 樹幹 -->
+        <path d="M200 262c-4-50-2-84 0-112 2-28 0-46-4-64" class="gl" stroke-width="2.6" filter="url(#glow)"/>
+        <!-- 九枝 -->
+        <g class="gl">
+          <path d="M198 92C160 74 132 84 116 62M198 106C158 100 128 116 104 104M198 122C160 128 130 152 108 148"/>
+          <path d="M202 92C240 74 268 84 284 62M202 106C242 100 272 116 296 104M202 122C240 128 270 152 292 148"/>
+          <path d="M200 80C188 56 176 44 182 28M200 86C214 60 228 48 224 30"/>
+        </g>
+        <!-- 九朵樹冠 -->
+        <g class="fillgold" stroke="url(#gold)" stroke-width="1">
+          <circle cx="112" cy="56" r="13"/><circle cx="100" cy="98" r="13"/><circle cx="104" cy="142" r="13"/>
+          <circle cx="288" cy="56" r="13"/><circle cx="300" cy="98" r="13"/><circle cx="296" cy="142" r="13"/>
+          <circle cx="180" cy="22" r="13"/><circle cx="226" cy="24" r="13"/><circle cx="204" cy="46" r="12"/>
+        </g>
+        <!-- 根 -->
+        <g class="gl-th">
+          <path d="M200 262c-26 4-46 14-58 26M200 262c26 4 46 14 58 26M200 262v26"/>
+        </g>
+      </svg></div>
+  <p class="art-cap">— 同根 · 九枝 · 越国公祠</p>
+  <div class="lead-quote"><p>「慎言宜守三缄训，处世常悬百忍图。」</p></div>
+  <div class="body"><h3>1. 家训族训</h3>
+<ul>
+<li><strong>越国公祠堂家训联（四句）</strong>：<blockquote>
+<p>不因果报勤修德，岂为功名始读书。【译文：不要因为贪图善报才去修德行，又怎么能只是为了功名利禄才开始读书呢？】
+慎言宜守三缄训，处世常悬百忍图。【译文：说话谨慎，应当谨记“三缄其口”的古训；为人处世，要时常抱着百般忍让的心态。】</p>
+</blockquote>
+</li>
+<li><strong>族训核心</strong>：耕读传家、忠义立世；笃伦常、崇孝义、勤耕读、尚节俭；讷于言而敏于行，忍让谦逊，踏实治学做事。</li>
+</ul>
+<h3>2. 代表人物</h3>
+<ul>
+<li><strong>卢琰（yǎn）</strong>：始祖，祖籍汴（biàn）州玉川，后周重臣，封荣禄大夫、开国上将军、越国公；陈桥兵变后为保全柴氏遗孤，携幼主隐居灵山之麓，义不臣宋，设学育才，八子一女分九支繁衍。</li>
+<li><strong>卢璇（xuán，柴熙诲）</strong>：后周世宗柴荣幼子，被卢琰收养、招为女婿，改姓卢，列九支之一。</li>
+</ul>
+<h3>3. 后裔分布</h3>
+<p>九支后裔分布浙、闽、赣等地，约二十万人；磐安新渥（wò）街道为江南九支卢氏发祥地。</p>
+<hr /></div>
+</section>
+<section class="chapter reveal " id="c6">
+  <div class="chapter-head">
+    <p class="wm">06</p>
+    <div class="meta"><p class="en">XIANYOU CLAN</p><h2>六、福建仙游卢氏</h2></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 400 300" aria-label="竹简与尺度描金插图">
+        <circle cx="200" cy="140" r="92" fill="url(#halo)"/>
+        <!-- 竹簡 -->
+        <g class="gl" filter="url(#glow)">
+          <path d="M126 70h148v160H126z"/>
+          <path d="M148 70v160M170 70v160M192 70v160M214 70v160M236 70v160M258 70v160"/>
+          <path d="M136 108h128M136 150h128M136 192h128" class="gl-th"/>
+        </g>
+        <path d="M120 84h160M120 216h160" class="gl" stroke-width="2.4"/>
+        <circle cx="120" cy="84" r="4" class="dot"/><circle cx="280" cy="84" r="4" class="dot"/>
+        <circle cx="120" cy="216" r="4" class="dot"/><circle cx="280" cy="216" r="4" class="dot"/>
+        <!-- 尺度（右上） -->
+        <g class="gl-th" transform="translate(300,40) rotate(32)">
+          <path d="M0 0h70M0 0v10M14 0v6M28 0v10M42 0v6M56 0v10M70 0v10"/>
+        </g>
+        <!-- 圓規（左下） -->
+        <g class="gl-th" transform="translate(76,232)">
+          <circle cx="0" cy="0" r="18"/>
+          <path d="M0-18V18M-18 0h36"/>
+        </g>
+      </svg></div>
+  <p class="art-cap">— 竹简 · 尺度 · 圆规</p>
+  <div class="lead-quote"><p>「百善之先，万圣之始。孝悌有亏，人中渣滓。」</p></div>
+  <div class="body"><h3>1. 古族规十二条（仙游县政府官网公开文本）</h3>
+<ol>
+<li><strong>守国法</strong>：国家立法，以治有罪。人苟犯之，必受其累。惧法畏刑，安于分内。忠国卫道，行藏生辉。【译文：国家制定法律，用来惩治有罪之人。人如果触犯法律，必定遭殃受牵连。要畏惧法律刑罚，安守本分；忠于国家、捍卫正道，所作所为都光彩体面。】</li>
+<li><strong>重孝悌</strong>：百善之先，万圣之始。孝悌有亏，人中渣滓。我族子弟，其共懔（lǐn）之。务本而动，皆为贤士。【译文：孝悌是各种善行的首要、万善的开端。孝悌有亏缺的人，就是人群中的渣滓。本族子弟要共同敬畏铭记；从孝悌本分做起，都能成为贤士。】</li>
+<li><strong>睦宗族</strong>：既曰宗族，支分派别。试想当初，同此气血。一人之身，忍令断绝？时相往来，增其亲切。【译文：既然称为宗族，虽有支分派别；推想当初，都是同一血脉。就像一个人的身体，怎忍心让哪一支断绝？要时常往来，增进宗族间的亲密。】</li>
+<li><strong>勤职业</strong>：乐士则士，乐农则农。工商诸业，皆可致荣。若无业守，必成败种。凡我族人，莫坏家风。【译文：愿意读书就走士途，愿意务农就务农；工匠、商业等各种行业，都可以带来荣显。如果没有本业操守，必定成为败家的种子。全体族人不要败坏家风。】</li>
+<li><strong>尚节俭</strong>：天必有节，时相循环。家若不节，用将弗（fú）便。纵多余资，骄奢莫玩。省费俭静，兴家久远。【译文：天有节度，四季循环。家里如果不节俭，用度就会拮据；即使有多余钱财，也不可骄奢挥霍。节省用度、俭朴安静，家业才能长久兴旺。】</li>
+<li><strong>豫教训</strong>：子弟之贤，宜早教育。习礼知规，使其受益。敏钝有差，切莫强举。教养毋缺，必有盛誉。【译文：子弟能否成材，应当及早教育；让他们学习礼仪、懂得规矩，从中受益。人有聪明愚笨的差别，切莫强求一致；教养不缺失，家族必有好名声。】</li>
+<li><strong>严交游</strong>：亲师而外，取友綦（qí）重。直谅多闻，圣人推崇。鲍鱼芝兰，久则相同。订交之后，切莫放松。【译文：亲近老师之外，选择朋友也极为重要。正直、诚信、见闻广博的人，为圣人所推崇。与恶人相处如入鲍鱼之肆，与善人相处如入芝兰之室，久了就会被同化；结交之后，切不可放松选择。】</li>
+<li><strong>慎嫁娶</strong>：男室女家，父母之任。嫁娶不慎，召祸之门。娶媳以贤，理应熟稔（rěn）。嫁女善家，彼此相称。【译文：为儿子娶妻、为女儿择家，是父母的责任。嫁娶不慎重，就是招祸的门路。娶媳妇要看重贤德，理应了解清楚；嫁女儿要选良善人家，两家彼此般配。】</li>
+<li><strong>息争讼</strong>：贪利则争，任气则斗。争斗不已，仇结讼构。凡有诉讼，破财添愁。故我族人，以和守柔。【译文：贪图利益就会争夺，任性使气就会打斗；争斗不止，就会结仇打官司。一旦涉讼，既破财又添愁。所以本族人要以和为贵、以柔顺自守。】</li>
+<li><strong>修祠墓</strong>：祠以栖神，墓以藏形。慎终追远，此乃式凭。祠墓稍损，宜速修竟。凡我族人，当共促成。【译文：祠堂用来安放祖先神灵，坟墓用来安葬先人遗体。谨慎地对待丧事、追念先人，都靠这些场所。祠堂、坟墓稍有损坏，应当尽快修好；全体族人应共同促成。】</li>
+<li><strong>谨祭祀</strong>：古之仁孝，谨于祭祀。毕恭毕敬，惟虔惟诚。毋（wú）以仓卒（cù），贻（yí）悔事后。祭则如礼，福泽厚矣！【译文：古代仁孝之人，对祭祀十分谨慎。要毕恭毕敬、虔诚庄重；不要因仓促草率，事后留下悔恨。祭祀合乎礼仪，福泽就会丰厚。】</li>
+<li><strong>珍谱牒（dié）</strong>：国史族谱，事迹存焉。光前裕后，续谱宜编。藏修为重，切勿怠慢。千秋万代……【译文：国家有史、家族有谱，祖先事迹都保存在其中。光耀前人、惠及后代，续修族谱应当及时。要重视收藏与修缮，切勿怠慢；千秋万代……（此条原文在公开页面截断）】</li>
+</ol>
+<h3>2. 现代整理家训十条（仙游县政府官网公开文本，现代白话，不再翻译）</h3>
+<ol>
+<li>尊祖宗：坟墓立碑志，四时祭扫。</li>
+<li>爱祖国：以国为重，遵纪守法，缴纳赋税，保卫家国。</li>
+<li>父母子女：父母教养嫁娶不分贵贱；为子敬父母、笃孝思、勤候问、善奉养。</li>
+<li>夫妇与嫁娶：同心同德，互敬互爱，同商互谅，男女平等。</li>
+<li>兄弟姐妹：存大义，不因小隙争闲气，不为财物损骨肉，患难相济。</li>
+<li>朋友结交：交朋结友本于义，劝善规过者深交；迷酒贪色、弄术变诈者远之。</li>
+<li>勤务本，多读书：教子女多读书，不论何业技艺，钻研精通。</li>
+<li>营农圃，谋生计：工农商技因人所善，各随体质，多精技艺。</li>
+<li>禁淫邪，戒恶习：不猎艳渔色，不沾赌博、毒品。</li>
+<li>积善行德，保护环境：存善施仁，蓄植林木，保护水源，爱护耕地，修整道路。</li>
+</ol>
+<h3>3. 人物情况</h3>
+<p>仙游卢氏以地方文教传承为主，古代多为乡贤、儒士，近代多出教育、公职与地方实业人才；公开资料中未见全国顶级知名历史大家，具体人物需查阅本地宗谱核实。</p>
+<hr /></div>
+</section>
+<section class="chapter reveal " id="c7">
+  <div class="chapter-head">
+    <p class="wm">07</p>
+    <div class="meta"><p class="en">YULIN CLAN</p><h2>七、广西玉林卢氏</h2></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 400 300" aria-label="田畴书塾与牧读描金插图">
+        <circle cx="200" cy="120" r="90" fill="url(#halo)"/>
+        <!-- 梯田 -->
+        <g class="gl-th">
+          <path d="M20 250q60-18 120 0t120 0 120 0M20 268q60-18 120 0t120 0 120 0"/>
+        </g>
+        <!-- 書塾茅屋 -->
+        <g class="gl">
+          <path d="M130 176l50-34 50 34"/>
+          <path d="M140 176v66h80v-66"/>
+          <path d="M170 242v-40h20v40"/>
+          <path d="M150 196h18v20h-18zM192 196h18v20h-18z" class="gl-th"/>
+        </g>
+        <path d="M150 168q30-22 60 0" class="gl-th"/>
+        <!-- 牧童與牛 -->
+        <g class="gl">
+          <path d="M262 250c0-14 12-24 30-24 12 0 22 6 26 16l10-2 4-12 6 2-4 14 8 8-4 4-8-4h-62z"/>
+          <path d="M292 250v14M320 250v14M282 264h6M314 264h6"/>
+          <circle cx="278" cy="212" r="7"/>
+          <path d="M278 219v18M271 226l14-2M278 237l-6 10M278 237l6 10"/>
+          <path d="M262 228q16-12 32 0" class="gl-th"/>
+        </g>
+        <!-- 飛鳥 -->
+        <g class="gl-th">
+          <path d="M70 90q8-8 16 0M86 84q8-8 16 0M102 96q8-8 16 0"/>
+        </g>
+      </svg></div>
+  <p class="art-cap">— 田畴 · 书塾 · 牧读图</p>
+  <div class="lead-quote"><p>「不因果报勤修德，岂为功名始读书。」</p></div>
+  <div class="body"><h3>1. 家风</h3>
+<ul>
+<li><strong>公开资料状态</strong>：未见独立成文的本地家训全文；当地卢氏沿用范阳—青阳一脉耕读家风，常引联句“不因果报勤修德，岂为功名始读书”【译文：不要因为贪图善报才去修德行，又怎么能只是为了功名利禄才开始读书呢？】，并设奖学助学机制，鼓励子弟读书、勤俭持家、忠厚待人。</li>
+</ul>
+<h3>2. 人物情况</h3>
+<p>多为地方读书人、实业人士，公开渠道未见全国知名古代历史名人；具体族规与人物需查阅本地宗谱核实，本汇总不据传闻补造。</p>
+<hr /></div>
+</section>
+<section class="chapter reveal" id="cmp">
+  <div class="chapter-head"><p class="wm">08</p>
+    <div class="meta"><p class="en">OVERVIEW</p><h2>八、各家共性对照</h2></div></div>
+  <div class="body"><div class="table-scroll" style="overflow-x:auto"><table class="cmp-table">
+<thead>
+<tr>
+<th>家族</th>
+<th>成文程度</th>
+<th>核心理念</th>
+<th>代表人物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="家族">南京膺福街卢氏</td>
+<td data-label="成文程度">十六则，公开仅存节选</td>
+<td data-label="核心理念">清白纯正、睦族和乡、教子择配</td>
+<td data-label="代表人物">卢崟、卢前、卢绳、卢震京</td>
+</tr>
+<tr>
+<td data-label="家族">范阳卢氏</td>
+<td data-label="成文程度">家风口传，无单篇成文</td>
+<td data-label="核心理念">儒学忠孝、清白传家、勤学知耻</td>
+<td data-label="代表人物">卢植、卢照邻、卢思道、卢承庆、卢怀慎</td>
+</tr>
+<tr>
+<td data-label="家族">东阳雅溪卢氏</td>
+<td data-label="成文程度">家训十二条 + 社约五条（条目存）</td>
+<td data-label="核心理念">孝悌齐家、端心术、勤本业、慎交游</td>
+<td data-label="代表人物">卢华、卢睿、卢格、卢仲佃、卢洪春、卢洪秋、卢和、卢希庭</td>
+</tr>
+<tr>
+<td data-label="家族">长泰青阳卢氏</td>
+<td data-label="成文程度">楹联 + 家训要义（报道转述）</td>
+<td data-label="核心理念">修德苦读、忠君爱民、克己守正</td>
+<td data-label="代表人物">卢经、卢若腾、卢沛海</td>
+</tr>
+<tr>
+<td data-label="家族">磐安九支卢</td>
+<td data-label="成文程度">祠堂四联 + 族训核心</td>
+<td data-label="核心理念">忠义耕读、慎言百忍、崇孝尚俭</td>
+<td data-label="代表人物">卢琰、卢璇（柴熙诲）</td>
+</tr>
+<tr>
+<td data-label="家族">仙游卢氏</td>
+<td data-label="成文程度">古族规十二条 + 现代十条（全文公开）</td>
+<td data-label="核心理念">守法孝悌、睦族勤业、节俭教子、戒恶积善</td>
+<td data-label="代表人物">以地方文教、公职人才为主</td>
+</tr>
+<tr>
+<td data-label="家族">玉林卢氏</td>
+<td data-label="成文程度">未见独立成文，沿用耕读家风</td>
+<td data-label="核心理念">奖学助学、勤俭忠厚</td>
+<td data-label="代表人物">公开资料不足</td>
+</tr>
+</tbody>
+</table>
+<p><strong>贯穿各支的共同主线</strong>：耕读传家、孝悌睦族、勤俭戒奢、慎交远恶、修德不图功利。</p>
+<hr /></div></div>
+</section>
+<section class="chapter end reveal" id="src">
+  <div class="chapter-head"><p class="wm">∞</p>
+    <div class="meta"><p class="en">SOURCES · THE END</p><h2>资料来源</h2></div></div>
+  <div class="body"><ul>
+<li>宁夏纪委监委《膺福街卢氏：清白纯正 识廉守俭》：<a href="http://www.nxjjjc.gov.cn/xbnxjw/lzjy/yswj/201609/t20160927_157471.html">http://www.nxjjjc.gov.cn/xbnxjw/lzjy/yswj/201609/t20160927_157471.html</a></li>
+<li>南京市地方志《江南才子卢前的金陵足迹》：<a href="http://dfz.nanjing.gov.cn/gzdt/202601/t20260109_5761486.html">http://dfz.nanjing.gov.cn/gzdt/202601/t20260109_5761486.html</a></li>
+<li>天津日报《卢岚回忆我的父亲卢绳》：<a href="http://epaper.tianjinwe.com/tjrb/html/2026-04/14/content_143094_3334690.htm">http://epaper.tianjinwe.com/tjrb/html/2026-04/14/content_143094_3334690.htm</a></li>
+<li>金华市纪委监委《东阳卢氏：风纪世家 诗礼千秋》：<a href="http://www.jhjw.gov.cn/art/2025/7/21/art_1229416333_16360.html">http://www.jhjw.gov.cn/art/2025/7/21/art_1229416333_16360.html</a></li>
+<li>松阳县政府《卢宅“大方伯”石牌坊的清廉记忆》：<a href="http://www.songyang.gov.cn/art/2021/3/16/art_1229364775_58971511.html">http://www.songyang.gov.cn/art/2021/3/16/art_1229364775_58971511.html</a></li>
+<li>磐安新闻网《忠孝持家远 诗书处世长——走进麻车下村越国公祠堂》：<a href="https://panews.zjol.com.cn/panews/system/2017/10/29/030485674.shtml">https://panews.zjol.com.cn/panews/system/2017/10/29/030485674.shtml</a></li>
+<li>仙游县政府《卢氏族规家训》：<a href="http://www.xianyou.gov.cn/xdfzbgs/xygj/cgzg/zgjx/202212/t20221221_1790574.htm">http://www.xianyou.gov.cn/xdfzbgs/xygj/cgzg/zgjx/202212/t20221221_1790574.htm</a></li>
+<li>仙游县政府《“范阳”高楣响遗音》：<a href="http://www.xianyou.gov.cn/xygk/lsyg/201609/t20160922_1064260.htm">http://www.xianyou.gov.cn/xygk/lsyg/201609/t20160922_1064260.htm</a></li>
+<li>安徽纪检监察（长泰青阳卢氏）：<a href="http://m.ahjjjc.gov.cn/p/49614.html">http://m.ahjjjc.gov.cn/p/49614.html</a></li>
+</ul>
+<blockquote>
+<p>（注：部分内容由豆包 AI 生成）</p>
+</blockquote></div>
+</section>
+<div class="end-line"><div class="row"><span class="ln"><span leaf=""></span></span>
+<span class="tx">END</span><span class="ln"><span leaf=""></span></span></div></div>
+<div class="note"><div class="bd"><p>（注：部分内容由豆包 AI 生成）<br>全文实录，未作删减 · 依据 gzh-design-skill 石墨极简主题排版</p></div></div>
+</div>
+<script>
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const links=[...document.querySelectorAll('nav.toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const navObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>navObs.observe(s));
+</script></body></html>
